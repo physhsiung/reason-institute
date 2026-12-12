@@ -1,12 +1,56 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>向心力與軌道速度｜有理研究所</title><style>body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b1026;color:#eef2ff;margin:0;padding:24px;line-height:1.8}
-.wrap{max-width:680px;margin:0 auto}h1{font-size:26px}h2{font-size:20px}.sub{color:#9db4e4;font-size:14px}
-a{color:#ffd166}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-button{border:1px solid #35508f;background:#16204a;color:#eef2ff;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px}
-button.on{background:#ffd166;color:#0b1026;border-color:#ffd166;font-weight:700}
-.eq{background:#16204a;border:1px solid #35508f;border-radius:14px;padding:16px;margin:12px 0;font-size:21px;text-align:center;font-family:Georgia,serif}
-details{border:1px dashed #35508f;border-radius:14px;padding:10px 16px;margin:10px 0;background:#111a3d}
-summary{cursor:pointer;color:#ffd166;font-weight:600;font-size:14px}
-.tag{font-size:11px;border:1px solid #35508f;border-radius:999px;padding:1px 8px;color:#9db4e4;margin-right:6px}
-.card{display:block;background:#16204a;border:1px solid #35508f;border-radius:14px;padding:16px;margin:12px 0;text-decoration:none;color:#eef2ff}
-.card b{font-size:18px}.card span{color:#9db4e4;font-size:14px}
-footer{color:#7d93c4;font-size:13px;margin-top:32px}</style></head><body><div class="wrap"><p><a href="index.html">← 回目錄</a></p><h1>向心力與軌道速度</h1><div class="sub">主線只有幾行，卡住再展開</div><div class="bar"><button id="b0" class="on" onclick="setLevel(0)">只看主線</button><button id="b1" onclick="setLevel(1)">展開條件</button><button id="b2" onclick="setLevel(2)">全部展開</button></div><p>物體繞地球做圓周運動，速度是多少？</p><div class="eq">GMm/r² = mv²/r</div><details data-lv="1"><summary>這一行用了什麼條件？</summary><p><span class="tag">條件</span>圓形軌道、唯一作用力是重力。圓周運動需要向心加速度 v²/r，只能由重力提供。</p></details><div class="eq">GM/r = v²</div><details data-lv="2"><summary>代數步驟</summary><p>兩邊除以 m、乘以 r。衛星質量消掉，所以太空站裡的螺絲和太空站繞得一樣快。</p></details><div class="eq">v = √(GM/r)</div><details data-lv="1"><summary>這個結果在說什麼？</summary><p><span class="tag">物理</span>離地球越近，需要的速度越快。物體一直被重力拉著掉下來，但切線速度讓它永遠掉不完——這就是軌道。</p></details><details data-lv="2"><summary>常見錯誤</summary><p><span class="tag">錯誤</span>以為太空站裡「沒有重力」。其實重力還在，而且正是它提供向心力；失重是因為人和太空站一起掉。</p></details><footer>有理研究所 Institute of Reason · 互動推導</footer></div><script>function setLevel(n){document.querySelectorAll('details').forEach(function(d){d.open=parseInt(d.dataset.lv)<=n;});[0,1,2].forEach(function(i){var b=document.getElementById('b'+i);if(b)b.classList.toggle('on',i===n);});}</script></body></html>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>向心力與軌道速度｜有理研究所</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+background:#0b1226;color:#e8ecf8;margin:0;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+a{color:#7fd4ff;text-decoration:none}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#9fb0d8;margin-bottom:20px}
+.goal{background:#13204a;border-left:4px solid #ffd166;border-radius:10px;padding:14px 18px;margin:18px 0}
+.goal b{color:#ffd166}
+.levels{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.levels button{background:#1a2a5e;color:#e8ecf8;border:1px solid #33509e;border-radius:999px;
+padding:6px 16px;font-size:15px;cursor:pointer}
+.levels button.on{background:#ffd166;color:#0b1226;border-color:#ffd166;font-weight:700}
+.step{position:relative;margin:0 0 6px 14px;padding:14px 0 14px 26px;border-left:2px solid #33509e}
+.step::before{content:attr(data-n);position:absolute;left:-14px;top:14px;width:26px;height:26px;
+border-radius:50%;background:#1a2a5e;border:2px solid #33509e;color:#7fd4ff;
+font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;margin-bottom:6px;font-weight:700}
+.tag.cond{background:#123c2e;color:#5eeaa8}
+.tag.def{background:#3c2a12;color:#ffb35e}
+.tag.formula{background:#2a1250;color:#c49aff}
+.tag.algebra{background:#12303c;color:#5ec8ea}
+.tag.phys{background:#3c1230;color:#ff8ad4}
+.tag.err{background:#3c1212;color:#ff8a8a}
+.eq{font-size:20px;text-align:center;margin:10px 0;font-family:Georgia,"Times New Roman",serif}
+.why{color:#c6d2f2}
+details{margin-top:8px;background:#101c42;border-radius:10px;padding:8px 14px}
+summary{cursor:pointer;color:#7fd4ff;font-size:15px}
+details p{margin:8px 0;color:#c6d2f2}
+.concl{background:#13204a;border-left:4px solid #5eeaa8;border-radius:10px;padding:14px 18px;margin:22px 0}
+.concl b{color:#5eeaa8}
+.card{display:block;background:#13204a;border:1px solid #263b7d;border-radius:14px;
+padding:16px 18px;margin:12px 0;color:#e8ecf8}
+.card:hover{border-color:#ffd166}
+.card .t{font-size:19px;font-weight:700}
+.card .d{color:#9fb0d8;font-size:15px}
+footer{color:#5f71a3;font-size:14px;margin-top:40px;text-align:center}
+</style></head>
+<body><div class="wrap"><a href="index.html">← 回目錄</a><h1>向心力與軌道速度</h1><div class="sub">力學 · 圓周運動與重力</div><div class="goal"><b>目標</b>　推出衛星繞地球做圓周運動需要的速度，為什麼是 √(GM/r)。</div><div class="levels">
+<button class="on" onclick="setLevel(0,this)">只看主線</button>
+<button onclick="setLevel(1,this)">展開條件</button>
+<button onclick="setLevel(2,this)">全部展開</button></div><div class="step" data-n="1"><span class="tag cond">input：條件</span><div class="why">條件：衛星質量 <i>m</i>，在距離地心 <i>r</i> 處做等速率圓周運動。只受地球重力，沒有其他力。</div><details data-lv="1"><summary>展開這一步</summary><p>「等速率」不等於「沒有加速度」：速度方向一直在變，所以有向心加速度。</p></details></div><div class="step" data-n="2"><span class="tag formula">input：已知公式</span><div class="why">input 萬有引力定律：地球對衛星的引力大小。</div><div class="eq">F = GMm / r²</div><details data-lv="1"><summary>展開這一步</summary><p><i>G</i> 是萬有引力常數，<i>M</i> 是地球質量。這個力指向地心。</p></details></div><div class="step" data-n="3"><span class="tag formula">input：已知公式</span><div class="why">input 向心力公式：做圓周運動需要的向心力大小。</div><div class="eq">F = mv² / r</div><details data-lv="1"><summary>展開這一步</summary><p>向心力不是一種新的力，而是「合力必須提供的量」。在這裡，提供者就是重力。</p></details></div><div class="step" data-n="4"><span class="tag algebra">代數整理</span><div class="why">關鍵一步：重力就是向心力的來源，所以兩式相等。</div><div class="eq">GMm / r² = mv² / r</div><details data-lv="2"><summary>展開這一步</summary><p>整節推導的核心就這一等式：左邊是「有什麼力」，右邊是「需要什麼力」。</p></details></div><div class="step" data-n="5"><span class="tag algebra">代數整理</span><div class="why">消去 <i>m</i> 和一個 <i>r</i>，開根號。</div><div class="eq">v = √(GM / r)</div><details data-lv="2"><summary>展開這一步</summary><p>衛星質量消掉了：不管衛星多重，同一軌道需要的速度都一樣。軌道越高（<i>r</i> 越大），速度越慢。</p></details></div><div class="step" data-n="6"><span class="tag phys">物理意義</span><div class="why">物理意義：衛星其實一直在往地球掉，只是切線速度讓它「掉不下去」，掉的軌跡彎成了圓。</div><details data-lv="2"><summary>展開這一步</summary><p>月亮就是這樣繞地球的。把速度減小，它會掉進來；加大，它會飛走；剛剛好，就是軌道。</p></details></div><div class="step" data-n="7"><span class="tag err">常見錯誤</span><div class="why">常見錯誤：把 <i>r</i> 用成離地面的高度。</div><details data-lv="2"><summary>展開這一步</summary><p><i>r</i> 是到地心的距離 = 地球半徑 + 高度。低軌道衛星高度約 400 km，但 <i>r</i> 約 6,800 km，差很多。</p></details></div><div class="concl"><b>結論</b>　軌道速度 <i>v</i>=√(<i>GM</i>/<i>r</i>)。整個推導只有一個想法：讓重力剛好等於需要的向心力。</div>
+<footer>有理研究所 Institute of Reason</footer></div>
+<script>
+function setLevel(n,btn){
+  document.querySelectorAll('.levels button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('details').forEach(d=>{
+    const lv=+d.dataset.lv;
+    d.open = lv<=n;
+  });
+}
+</script></body></html>

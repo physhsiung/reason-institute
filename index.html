@@ -1,12 +1,57 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高中物理互動推導｜有理研究所</title><style>body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b1026;color:#eef2ff;margin:0;padding:24px;line-height:1.8}
-.wrap{max-width:680px;margin:0 auto}h1{font-size:26px}h2{font-size:20px}.sub{color:#9db4e4;font-size:14px}
-a{color:#ffd166}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-button{border:1px solid #35508f;background:#16204a;color:#eef2ff;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px}
-button.on{background:#ffd166;color:#0b1026;border-color:#ffd166;font-weight:700}
-.eq{background:#16204a;border:1px solid #35508f;border-radius:14px;padding:16px;margin:12px 0;font-size:21px;text-align:center;font-family:Georgia,serif}
-details{border:1px dashed #35508f;border-radius:14px;padding:10px 16px;margin:10px 0;background:#111a3d}
-summary{cursor:pointer;color:#ffd166;font-weight:600;font-size:14px}
-.tag{font-size:11px;border:1px solid #35508f;border-radius:999px;padding:1px 8px;color:#9db4e4;margin-right:6px}
-.card{display:block;background:#16204a;border:1px solid #35508f;border-radius:14px;padding:16px;margin:12px 0;text-decoration:none;color:#eef2ff}
-.card b{font-size:18px}.card span{color:#9db4e4;font-size:14px}
-footer{color:#7d93c4;font-size:13px;margin-top:32px}</style></head><body><div class="wrap"><h1>有理研究所</h1><div class="sub">Institute of Reason · 高中物理互動推導</div><p>每一節的主線只有幾行。能跟上的人直接看主線；卡住的人，展開他卡住的那一步——條件、代數、物理意義、常見錯誤，分開藏。</p><h2>力學</h2><a class="card" href="uniform-acceleration.html"><b>等加速度運動公式</b><br><span>加速度固定時，速度和位移怎麼隨時間變？</span></a><a class="card" href="incline.html"><b>斜面上的加速度</b><br><span>物體在斜面上滑下，加速度為什麼是 g sinθ？</span></a><a class="card" href="orbital-velocity.html"><b>向心力與軌道速度</b><br><span>物體繞地球做圓周運動，速度是多少？</span></a><a class="card" href="work-energy.html"><b>功能定理</b><br><span>½mv² 裡的 ½ 是哪來的？</span></a><a class="card" href="momentum-collision.html"><b>動量守恆與彈性碰撞</b><br><span>彈性碰撞的公式為什麼長那樣？</span></a><footer>有理研究所 Institute of Reason · 互動推導</footer></div><script>function setLevel(n){document.querySelectorAll('details').forEach(function(d){d.open=parseInt(d.dataset.lv)<=n;});[0,1,2].forEach(function(i){var b=document.getElementById('b'+i);if(b)b.classList.toggle('on',i===n);});}</script></body></html>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高中物理互動推導｜有理研究所</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+background:#0b1226;color:#e8ecf8;margin:0;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+a{color:#7fd4ff;text-decoration:none}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#9fb0d8;margin-bottom:20px}
+.goal{background:#13204a;border-left:4px solid #ffd166;border-radius:10px;padding:14px 18px;margin:18px 0}
+.goal b{color:#ffd166}
+.levels{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.levels button{background:#1a2a5e;color:#e8ecf8;border:1px solid #33509e;border-radius:999px;
+padding:6px 16px;font-size:15px;cursor:pointer}
+.levels button.on{background:#ffd166;color:#0b1226;border-color:#ffd166;font-weight:700}
+.step{position:relative;margin:0 0 6px 14px;padding:14px 0 14px 26px;border-left:2px solid #33509e}
+.step::before{content:attr(data-n);position:absolute;left:-14px;top:14px;width:26px;height:26px;
+border-radius:50%;background:#1a2a5e;border:2px solid #33509e;color:#7fd4ff;
+font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;margin-bottom:6px;font-weight:700}
+.tag.cond{background:#123c2e;color:#5eeaa8}
+.tag.def{background:#3c2a12;color:#ffb35e}
+.tag.formula{background:#2a1250;color:#c49aff}
+.tag.algebra{background:#12303c;color:#5ec8ea}
+.tag.phys{background:#3c1230;color:#ff8ad4}
+.tag.err{background:#3c1212;color:#ff8a8a}
+.eq{font-size:20px;text-align:center;margin:10px 0;font-family:Georgia,"Times New Roman",serif}
+.why{color:#c6d2f2}
+details{margin-top:8px;background:#101c42;border-radius:10px;padding:8px 14px}
+summary{cursor:pointer;color:#7fd4ff;font-size:15px}
+details p{margin:8px 0;color:#c6d2f2}
+.concl{background:#13204a;border-left:4px solid #5eeaa8;border-radius:10px;padding:14px 18px;margin:22px 0}
+.concl b{color:#5eeaa8}
+.card{display:block;background:#13204a;border:1px solid #263b7d;border-radius:14px;
+padding:16px 18px;margin:12px 0;color:#e8ecf8}
+.card:hover{border-color:#ffd166}
+.card .t{font-size:19px;font-weight:700}
+.card .d{color:#9fb0d8;font-size:15px}
+footer{color:#5f71a3;font-size:14px;margin-top:40px;text-align:center}
+</style></head>
+<body><div class="wrap"><h1>高中物理互動推導</h1>
+<div class="sub">有理研究所 Institute of Reason</div>
+<p>每一節都是一條線性的邏輯鏈：先講目標，每一步標明 input 了什麼條件、定義或公式，
+一路推到結論。跟得上就只看主線，跟不上就把那一步展開。</p>
+<h2>力學</h2><a class="card" href="uniform-acceleration.html"><div class="t">等加速度運動公式</div><div class="d">一個條件、兩個定義，推出 v = v₀+at 和 x = x₀+v₀t+½at²</div></a><a class="card" href="incline.html"><div class="t">斜面上的加速度</div><div class="d">為什麼是 g sinθ，伽利略怎麼用斜面放慢落體</div></a><a class="card" href="orbital-velocity.html"><div class="t">向心力與軌道速度</div><div class="d">讓重力剛好等於需要的向心力，得到 v = √(GM/r)</div></a><a class="card" href="work-energy.html"><div class="t">功能定理</div><div class="d">½mv² 的 ½ 從哪來：從牛頓定律一步步推</div></a><a class="card" href="momentum-collision.html"><div class="t">動量守恆與彈性碰撞</div><div class="d">兩條守恆律解出碰撞後速度，關鍵是相對速度反向</div></a>
+<footer>有理研究所 Institute of Reason</footer></div>
+<script>
+function setLevel(n,btn){
+  document.querySelectorAll('.levels button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('details').forEach(d=>{
+    const lv=+d.dataset.lv;
+    d.open = lv<=n;
+  });
+}
+</script></body></html>

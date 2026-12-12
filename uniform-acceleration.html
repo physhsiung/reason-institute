@@ -1,12 +1,56 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>等加速度運動公式｜有理研究所</title><style>body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b1026;color:#eef2ff;margin:0;padding:24px;line-height:1.8}
-.wrap{max-width:680px;margin:0 auto}h1{font-size:26px}h2{font-size:20px}.sub{color:#9db4e4;font-size:14px}
-a{color:#ffd166}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-button{border:1px solid #35508f;background:#16204a;color:#eef2ff;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px}
-button.on{background:#ffd166;color:#0b1026;border-color:#ffd166;font-weight:700}
-.eq{background:#16204a;border:1px solid #35508f;border-radius:14px;padding:16px;margin:12px 0;font-size:21px;text-align:center;font-family:Georgia,serif}
-details{border:1px dashed #35508f;border-radius:14px;padding:10px 16px;margin:10px 0;background:#111a3d}
-summary{cursor:pointer;color:#ffd166;font-weight:600;font-size:14px}
-.tag{font-size:11px;border:1px solid #35508f;border-radius:999px;padding:1px 8px;color:#9db4e4;margin-right:6px}
-.card{display:block;background:#16204a;border:1px solid #35508f;border-radius:14px;padding:16px;margin:12px 0;text-decoration:none;color:#eef2ff}
-.card b{font-size:18px}.card span{color:#9db4e4;font-size:14px}
-footer{color:#7d93c4;font-size:13px;margin-top:32px}</style></head><body><div class="wrap"><p><a href="index.html">← 回目錄</a></p><h1>等加速度運動公式</h1><div class="sub">主線只有幾行，卡住再展開</div><div class="bar"><button id="b0" class="on" onclick="setLevel(0)">只看主線</button><button id="b1" onclick="setLevel(1)">展開條件</button><button id="b2" onclick="setLevel(2)">全部展開</button></div><p>加速度固定時，速度和位移怎麼隨時間變？</p><div class="eq">a = Δv / Δt（固定）</div><details data-lv="1"><summary>這一行用了什麼條件？</summary><p><span class="tag">條件</span>加速度 a 是常數，不隨時間改變。自由落體、斜面下滑都屬於這一類。</p></details><div class="eq">v = v₀ + at</div><details data-lv="2"><summary>代數步驟</summary><p>由 a = (v − v₀)/t，兩邊乘以 t 再移項，就得到 v = v₀ + at。</p></details><div class="eq">x = v₀t + ½at²</div><details data-lv="1"><summary>½ 是哪來的？</summary><p><span class="tag">物理</span>位移是 v-t 圖下的面積。圖形是梯形：矩形 v₀t 加上三角形 ½·t·at。½ 就是那個三角形的 ½。</p></details><details data-lv="2"><summary>常見錯誤</summary><p><span class="tag">錯誤</span>把平均速度當成末速度。等加速度時平均速度是 (v₀+v)/2，不是 v。</p></details><footer>有理研究所 Institute of Reason · 互動推導</footer></div><script>function setLevel(n){document.querySelectorAll('details').forEach(function(d){d.open=parseInt(d.dataset.lv)<=n;});[0,1,2].forEach(function(i){var b=document.getElementById('b'+i);if(b)b.classList.toggle('on',i===n);});}</script></body></html>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等加速度運動公式｜有理研究所</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+background:#0b1226;color:#e8ecf8;margin:0;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+a{color:#7fd4ff;text-decoration:none}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#9fb0d8;margin-bottom:20px}
+.goal{background:#13204a;border-left:4px solid #ffd166;border-radius:10px;padding:14px 18px;margin:18px 0}
+.goal b{color:#ffd166}
+.levels{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.levels button{background:#1a2a5e;color:#e8ecf8;border:1px solid #33509e;border-radius:999px;
+padding:6px 16px;font-size:15px;cursor:pointer}
+.levels button.on{background:#ffd166;color:#0b1226;border-color:#ffd166;font-weight:700}
+.step{position:relative;margin:0 0 6px 14px;padding:14px 0 14px 26px;border-left:2px solid #33509e}
+.step::before{content:attr(data-n);position:absolute;left:-14px;top:14px;width:26px;height:26px;
+border-radius:50%;background:#1a2a5e;border:2px solid #33509e;color:#7fd4ff;
+font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;margin-bottom:6px;font-weight:700}
+.tag.cond{background:#123c2e;color:#5eeaa8}
+.tag.def{background:#3c2a12;color:#ffb35e}
+.tag.formula{background:#2a1250;color:#c49aff}
+.tag.algebra{background:#12303c;color:#5ec8ea}
+.tag.phys{background:#3c1230;color:#ff8ad4}
+.tag.err{background:#3c1212;color:#ff8a8a}
+.eq{font-size:20px;text-align:center;margin:10px 0;font-family:Georgia,"Times New Roman",serif}
+.why{color:#c6d2f2}
+details{margin-top:8px;background:#101c42;border-radius:10px;padding:8px 14px}
+summary{cursor:pointer;color:#7fd4ff;font-size:15px}
+details p{margin:8px 0;color:#c6d2f2}
+.concl{background:#13204a;border-left:4px solid #5eeaa8;border-radius:10px;padding:14px 18px;margin:22px 0}
+.concl b{color:#5eeaa8}
+.card{display:block;background:#13204a;border:1px solid #263b7d;border-radius:14px;
+padding:16px 18px;margin:12px 0;color:#e8ecf8}
+.card:hover{border-color:#ffd166}
+.card .t{font-size:19px;font-weight:700}
+.card .d{color:#9fb0d8;font-size:15px}
+footer{color:#5f71a3;font-size:14px;margin-top:40px;text-align:center}
+</style></head>
+<body><div class="wrap"><a href="index.html">← 回目錄</a><h1>等加速度運動公式</h1><div class="sub">力學 · 運動學</div><div class="goal"><b>目標</b>　從「加速度固定」這一個條件，推出速度和位置隨時間的公式。</div><div class="levels">
+<button class="on" onclick="setLevel(0,this)">只看主線</button>
+<button onclick="setLevel(1,this)">展開條件</button>
+<button onclick="setLevel(2,this)">全部展開</button></div><div class="step" data-n="1"><span class="tag cond">input：條件</span><div class="why">先講清楚條件：物體的加速度 <i>a</i> 是常數，不隨時間改變。初速度記作 <i>v</i><sub>0</sub>，起始位置記作 <i>x</i><sub>0</sub>。</div><details data-lv="1"><summary>展開這一步</summary><p>如果 <i>a</i> 不是常數，下面的公式全部不成立，要改用積分。這是整節最重要的一個 input。</p></details></div><div class="step" data-n="2"><span class="tag def">input：定義</span><div class="why">input 加速度的定義：加速度是速度的變化率。</div><div class="eq">a = Δv / Δt</div><details data-lv="1"><summary>展開這一步</summary><p>定義不是推出來的，是我們約定 <i>a</i> 這個符號代表什麼。先把定義放在桌上，後面每一步都從它出發。</p></details></div><div class="step" data-n="3"><span class="tag algebra">代數整理</span><div class="why">把定義移項，Δ<i>v</i> = <i>a</i>Δ<i>t</i>。從 <i>t</i>=0 算到 <i>t</i>，Δ<i>v</i> = <i>v</i> − <i>v</i><sub>0</sub>，代入整理。</div><div class="eq">v = v<sub>0</sub> + at</div><details data-lv="2"><summary>展開這一步</summary><p>這一步只用了代數，沒有新的物理。因為 <i>a</i> 是常數，Δ<i>v</i> 才會正比於 Δ<i>t</i>。</p></details></div><div class="step" data-n="4"><span class="tag def">input：定義</span><div class="why">再 input 速度的定義：速度是位置的變化率，所以位移 = 平均速度 × 時間。</div><div class="eq">Δx = v̄ · t</div><details data-lv="1"><summary>展開這一步</summary><p><i>v</i> 一直在變，不能直接拿某一瞬間的速度乘時間。要用平均速度。</p></details></div><div class="step" data-n="5"><span class="tag algebra">代數整理</span><div class="why">等加速度下速度線性增加，平均速度就是頭尾平均：<i>v̄</i> = (<i>v</i><sub>0</sub>+<i>v</i>)/2。把第 3 步的 <i>v</i> 代進來。</div><div class="eq">x = x<sub>0</sub> + v<sub>0</sub>t + ½at²</div><details data-lv="2"><summary>展開這一步</summary><p>(<i>v</i><sub>0</sub> + <i>v</i><sub>0</sub>+<i>at</i>)/2 × <i>t</i> = <i>v</i><sub>0</sub><i>t</i> + ½<i>at</i>²。那個 ½ 就是這樣來的，不是背的。</p></details></div><div class="step" data-n="6"><span class="tag err">常見錯誤</span><div class="why">常見錯誤：把 <i>v</i> = <i>v</i><sub>0</sub>+<i>at</i> 用在加速度會變的情況，或忘記 ½。</div><details data-lv="2"><summary>展開這一步</summary><p>檢查方法：先問「<i>a</i> 是不是常數？」不是，就不能用這一節的任何公式。</p></details></div><div class="concl"><b>結論</b>　只用了一個條件（<i>a</i> 為常數）和兩個定義，就得到 <i>v</i> = <i>v</i><sub>0</sub>+<i>at</i> 與 <i>x</i> = <i>x</i><sub>0</sub>+<i>v</i><sub>0</sub><i>t</i>+½<i>at</i>²。</div>
+<footer>有理研究所 Institute of Reason</footer></div>
+<script>
+function setLevel(n,btn){
+  document.querySelectorAll('.levels button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('details').forEach(d=>{
+    const lv=+d.dataset.lv;
+    d.open = lv<=n;
+  });
+}
+</script></body></html>
